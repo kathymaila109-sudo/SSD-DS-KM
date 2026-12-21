@@ -1,6 +1,6 @@
 # HU-02 · Cancelar una reserva
 
-**Como** [COMPLETAR: quién] **quiero** [COMPLETAR: qué] **para** [COMPLETAR: para qué].
+**Como** estudiante **quiero** cancelar mi reserva **para** liberar el laboratorio si no voy a usarlo.
 
 ## Criterios de aceptación
 
@@ -14,4 +14,4 @@
 
 ## Fuera de alcance
 
-- [COMPLETAR: algo que esta historia NO incluye]
+- Modificar el horario de una reserva existente

@@ -2,10 +2,12 @@
 
 ## Decisiones
 
-- Método nuevo en `ServicioReservas`: [COMPLETAR: firma del método, por ejemplo `public void nombre(tipo param, ...)`]
-- Cómo se obtiene la hora actual (ver principio 6 de la constitución): [COMPLETAR]
-- Qué excepción se lanza en cada criterio de rechazo (CA-07, CA-08, CA-09): [COMPLETAR]
+- En `ServicioReservas` se agrega el método `public void cancelar(int idReserva, String estudiante, LocalDateTime ahora)`.
+- La hora actual se recibe como parámetro (`ahora`).
+- Al cancelar, la reserva se elimina de la lista en memoria, así el laboratorio queda libre y deja de contar para el límite.
+- Reserva inexistente (CA-09) lanza `IllegalArgumentException`.
+- Cancelación tardía (CA-07) y reserva de otra persona (CA-08) lanzan `IllegalStateException`.
 
 ## Pruebas
 
-- Archivo de pruebas: [COMPLETAR: ruta del archivo]
+- Archivo `src/test/java/reservas/CancelarTest.java`, al menos una prueba por criterio, de CA-06 a CA-09.

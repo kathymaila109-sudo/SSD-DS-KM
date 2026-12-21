@@ -82,5 +82,13 @@ public class ServicioReservas {
         return true;
     }
 
-    // HU-02 · Cancelar una reserva: el método se agrega aquí, siguiendo especificacion/HU-02-cancelar.
+    /** HU-02 · Cancelar una reserva por su número. */
+    public Reserva cancelar(int idReserva) {
+        Reserva encontrada = buscar(idReserva);
+        if (encontrada == null) {
+            throw new IllegalArgumentException("No existe una reserva con el id " + idReserva);
+        }
+        reservas.remove(encontrada);
+        return encontrada;
+    }
 }

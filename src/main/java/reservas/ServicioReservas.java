@@ -82,6 +82,65 @@ public class ServicioReservas {
         return true;
     }
 
+    /** HU-02 · Cancelar una reserva (CA-06 a CA-09). */
+    public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
+        // CA-09: la reserva debe existir
+        Reserva encontrada = buscar(idReserva);
+        if (encontrada == null) {
+            throw new IllegalArgumentException("La reserva no existe");
+        }
+
+        // CA-08: solo quien hizo la reserva puede cancelarla
+        if (!encontrada.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException("Solo quien hizo la reserva puede cancelarla");
+        }
+
+        // CA-07: se requiere al menos 1 hora de anticipación (exactamente 1 hora antes sí se permite)
+        if (ahora.isAfter(encontrada.getInicio().minusHours(1))) {
+            throw new IllegalStateException("Solo se puede cancelar con al menos 1 hora de anticipación");
+        }
+
+        // CA-06: eliminar la reserva libera el laboratorio y el límite del estudiante
+        reservas.remove(encontrada);
+    }
+}
+        // CA-01: la reserva se registra con un número único
+        Reserva nueva = new Reserva(siguienteId++, estudiante, laboratorio, inicio, fin);
+        reservas.add(nueva);
+        return nueva;
+    }
+
+    /** Reservas registradas de un estudiante. */
+    public List<Reserva> reservasDe(String estudiante) {
+        List<Reserva> resultado = new ArrayList<>();
+        for (Reserva r : reservas) {
+            if (r.getEstudiante().equals(estudiante)) {
+                resultado.add(r);
+            }
+        }
+        return resultado;
+    }
+
+    /** Busca una reserva por su número; devuelve null si no existe. */
+    public Reserva buscar(int idReserva) {
+        for (Reserva r : reservas) {
+            if (r.getId() == idReserva) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    /** true si el laboratorio no tiene reservas que se crucen con [inicio, fin). */
+    public boolean estaLibre(String laboratorio, LocalDateTime inicio, LocalDateTime fin) {
+        for (Reserva r : reservas) {
+            if (r.getLaboratorio().equals(laboratorio) && r.seCruzaCon(inicio, fin)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** HU-02 · Cancelar una reserva por su número. */
     public Reserva cancelar(int idReserva) {
         Reserva encontrada = buscar(idReserva);
